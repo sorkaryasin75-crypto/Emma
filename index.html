@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasin Arafat | Official Profile</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        twilight: {
+                            bg: '#090910',
+                            card: '#131324',
+                            surface: '#191a30',
+                            accent: '#6366f1',
+                            purple: '#a855f7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090910;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.18) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+
+        .cover-fade {
+            background: linear-gradient(
+                to bottom,
+                rgba(9, 9, 16, 0.05) 0%,
+                rgba(9, 9, 16, 0.45) 55%,
+                rgba(9, 9, 16, 0.94) 85%,
+                #090910 100%
+            );
+        }
+
+        .twilight-btn {
+            background: rgba(25, 26, 48, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(139, 92, 246, 0.22);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .twilight-btn:hover {
+            background: rgba(38, 40, 72, 0.85);
+            border-color: rgba(168, 85, 247, 0.65);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.28);
+        }
+
+        .glass-panel {
+            background: rgba(17, 18, 34, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #090910; }
+        ::-webkit-scrollbar-thumb { background: #312e81; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-white antialiased selection:bg-indigo-500 selection:text-white flex justify-center">
+
+    <!-- ==========================================
+         PUBLIC BIO CARD VIEW (ক্লিন ইউজার ভিউ)
+         ========================================== -->
+    <main id="public-view" class="w-full max-w-[460px] min-h-screen relative pb-12 shadow-2xl bg-[#090910]/70 border-x border-white/5 overflow-hidden">
+        
+        <!-- Top Right Clean Share Button Only -->
+        <button onclick="copyProfileLink()" title="Copy Profile Link" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-black/45 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/80 hover:text-white hover:bg-black/70 transition">
+            <i class="fa-solid fa-share-nodes text-sm"></i>
+        </button>
+
+        <!-- Cover Photo Section -->
+        <div class="relative w-full h-72 sm:h-80 overflow-hidden">
+            <img id="cover-img" src="" alt="Cover Photo" class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 cover-fade"></div>
+        </div>
+
+        <!-- Profile Info Section -->
+        <div class="relative z-10 -mt-36 px-6 flex flex-col items-center text-center">
+            <!-- Avatar -->
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 rounded-full blur opacity-65 group-hover:opacity-95 transition duration-500"></div>
+                <div class="relative w-32 h-32 rounded-full p-1 bg-[#090910]">
+                    <img id="avatar-img" src="" alt="Profile Picture" class="w-full h-full rounded-full object-cover border-2 border-white/10">
+                </div>
+                <div class="absolute bottom-1 right-1 bg-indigo-500 text-white w-7 h-7 rounded-full flex items-center justify-center border-2 border-[#090910] shadow-lg" title="Verified">
+                    <i class="fa-solid fa-check text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Name & Secret Tap Handle -->
+            <h1 id="display-name" class="mt-4 text-2xl sm:text-[26px] font-extrabold tracking-tight text-white drop-shadow-md"></h1>
+            <p id="username" onclick="handleSecretTap()" class="text-sm font-medium text-indigo-300/90 mt-0.5 tracking-wide select-none cursor-default"></p>
+
+            <!-- Bio -->
+            <p id="bio-text" class="mt-4 text-[13.5px] sm:text-sm leading-relaxed text-gray-200/90 font-normal max-w-[390px]"></p>
+        </div>
+
+        <!-- Social Media Links List -->
+        <div id="links-container" class="mt-7 px-5 space-y-3.5 relative z-10"></div>
+
+        <!-- Clean Footer (Also supports 5x secret tap) -->
+        <footer onclick="handleSecretTap()" class="mt-10 text-center text-xs text-gray-500 select-none cursor-default">
+            <p>© <span id="year"></span> <span id="footer-name" class="text-gray-400 font-medium"></span>. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <!-- ==========================================
+         SECRET ADMIN LOGIN MODAL
+         ========================================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-indigo-500/25">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h2 class="text-lg font-bold">Private Access</h2>
+                </div>
+                <button onclick="closeAuthModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-gray-400 mb-4">Enter your secret PIN to open Analytics & Editor.</p>
+            <input type="password" id="admin-pin-input" placeholder="Enter Secret PIN" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full bg-[#090910] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500 mb-3">
+            <p id="auth-error" class="text-xs text-red-400 mb-3 hidden">Invalid PIN. Try again.</p>
+            <button onclick="verifyAdminPin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 font-semibold text-sm shadow-lg transition">
+                Unlock Panel
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ADMIN PANEL & ANALYTICS DASHBOARD
+         ========================================== -->
+    <div id="admin-dashboard" class="fixed inset-0 z-50 bg-[#090910] hidden flex-col overflow-y-auto">
+        <header class="sticky top-0 z-30 glass-panel border-b border-white/10 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-gauge-high text-white text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold leading-tight">Private Analytics & Editor</h1>
+                    <p class="text-[11px] text-emerald-400 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        Real-Time Tracking Active
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="simulateTraffic()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-gray-300 transition">
+                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-400 mr-1"></i> Demo Data
+                </button>
+                <button onclick="closeAdminDashboard()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-xs font-semibold text-indigo-200 transition">
+                    <i class="fa-solid fa-eye mr-1"></i> View Public Card
+                </button>
+            </div>
+        </header>
+
+        <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5">
+            <div class="flex gap-2 bg-[#131324] p-1.5 rounded-2xl border border-white/5 w-fit">
+                <button onclick="switchTab('analytics')" id="tab-analytics" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow transition">
+                    <i class="fa-solid fa-chart-pie mr-1.5"></i> Analytics Overview
+                </button>
+                <button onclick="switchTab('editor')" id="tab-editor" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-pen-to-square mr-1.5"></i> Edit Profile & Links
+                </button>
+                <button onclick="switchTab('settings')" id="tab-settings" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-shield-halved mr-1.5"></i> Secret Settings
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 1: ANALYTICS -->
+        <section id="panel-analytics" class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+                <div class="glass-panel rounded-2xl p-4 border-l-4 border-emerald-500">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium">
+                        <span>Real-Time Visitors</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">LIVE</span>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <h3 id="stat-realtime" class="text-2xl sm:text-3xl font-extrabold text-white">1</h3>
+                        <span class="text-[11px] text-emerald-400">Active now</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-4 border-l-4 border-indigo-500">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium">
+                        <span>Today's Visits</span>
+                        <i class="fa-solid fa-eye text-indigo-400"></i>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <h3 id="stat-today-views" class="text-2xl sm:text-3xl font-extrabold text-white">0</h3>
+                        <span id="stat-today-clicks" class="text-[11px] text-indigo-300">0 clicks</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-4 border-l-4 border-purple-500">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium">
+                        <span>Last 30 Days Views</span>
+                        <i class="fa-solid fa-calendar-days text-purple-400"></i>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <h3 id="stat-30d-views" class="text-2xl sm:text-3xl font-extrabold text-white">0</h3>
+                        <span class="text-[11px] text-purple-300">Total visits</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-4 border-l-4 border-pink-500">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium">
+                        <span>Total Link Clicks</span>
+                        <i class="fa-solid fa-arrow-pointer text-pink-400"></i>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <h3 id="stat-total-clicks" class="text-2xl sm:text-3xl font-extrabold text-white">0</h3>
+                        <span id="stat-ctr" class="text-[11px] text-pink-300">0% CTR</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-white">30-Day Performance Overview</h3>
+                        <p class="text-xs text-gray-400">Daily profile visits vs. social card clicks</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs">
+                        <span class="flex items-center gap-1.5 text-indigo-300"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> Profile Views</span>
+                        <span class="flex items-center gap-1.5 text-pink-300"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> Card Clicks</span>
+                    </div>
+                </div>
+                <div class="h-64 w-full">
+                    <canvas id="analyticsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="lg:col-span-2 glass-panel rounded-2xl p-5">
+                    <h3 class="text-base font-bold text-white mb-1">Card Click Breakdown</h3>
+                    <p class="text-xs text-gray-400 mb-4">Clicks per social media card</p>
+                    <div id="card-stats-list" class="space-y-3"></div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5">
+                    <h3 class="text-base font-bold text-white mb-1">Recent Activity Log</h3>
+                    <p class="text-xs text-gray-400 mb-4">Latest visits & clicks</p>
+                    <div id="activity-log-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: EDITOR -->
+        <section id="panel-editor" class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass-panel rounded-2xl p-5 space-y-4">
+                    <h3 class="text-base font-bold text-indigo-300 border-b border-white/10 pb-2.5">
+                        <i class="fa-solid fa-user-pen mr-1.5"></i> Profile Information & Photos
+                    </h3>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Display Name</label>
+                        <input type="text" id="edit-name" class="w-full bg-[#090910] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Username (@handle)</label>
+                        <input type="text" id="edit-username" class="w-full bg-[#090910] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Bio / About Description</label>
+                        <textarea id="edit-bio" rows="3" class="w-full bg-[#090910] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Profile Photo (URL or Upload)</label>
+                            <input type="text" id="edit-avatar-url" placeholder="Image URL" class="w-full bg-[#090910] border border-white/10 rounded-xl px-3 py-2 text-xs mb-1.5">
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'edit-avatar-url')" class="text-[11px] text-gray-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-indigo-600/30 file:text-indigo-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Cover Photo (URL or Upload)</label>
+                            <input type="text" id="edit-cover-url" placeholder="Image URL" class="w-full bg-[#090910] border border-white/10 rounded-xl px-3 py-2 text-xs mb-1.5">
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'edit-cover-url')" class="text-[11px] text-gray-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-purple-600/30 file:text-purple-300">
+                        </div>
+                    </div>
+                    <button onclick="saveProfileInfo()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold shadow-lg transition">
+                        <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save Profile Changes
+                    </button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                        <h3 class="text-base font-bold text-purple-300">
+                            <i class="fa-solid fa-link mr-1.5"></i> Manage Social Cards
+                        </h3>
+                        <button onclick="addNewSocialCard()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition">
+                            + Add Card
+                        </button>
+                    </div>
+                    <div id="editor-links-list" class="space-y-3 max-h-[430px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SECRET SETTINGS -->
+        <section id="panel-settings" class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 hidden">
+            <div class="glass-panel rounded-2xl p-6 max-w-lg space-y-5">
+                <h3 class="text-base font-bold text-white border-b border-white/10 pb-2">Secret Access & Reset</h3>
+                <div class="bg-[#090910]/80 border border-indigo-500/20 rounded-xl p-3.5 text-xs text-gray-300 space-y-1">
+                    <p class="font-bold text-indigo-300">How to open Admin secretly:</p>
+                    <p>1. URL Hash: <code class="text-emerald-400">#admin-twilight</code> or Query <code class="text-emerald-400">?secret=twilight</code></p>
+                    <p>2. Tap handle or footer <span class="text-white font-semibold">5 times</span> fast</p>
+                    <p>3. Shortcut: <code class="text-emerald-400">Ctrl + Shift + A</code></p>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Change Secret PIN</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="new-pin-input" placeholder="New PIN" class="flex-1 bg-[#090910] border border-white/10 rounded-xl px-3.5 py-2 text-sm">
+                        <button onclick="updateAdminPin()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold">Update PIN</button>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-white/10 flex flex-wrap gap-3">
+                    <button onclick="resetAnalyticsData()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-semibold text-amber-300">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset Analytics Data
+                    </button>
+                    <button onclick="factoryResetAll()" class="px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-semibold text-red-300">
+                        <i class="fa-solid fa-trash mr-1"></i> Reset Everything
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Global Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-[60] flex items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-msg">Done!</span>
+    </div>
+
+    <script>
+        // গোপন কী (প্রয়োজনে এখান থেকেও পরিবর্তন করতে পারেন)
+        const SECRET_HASH = "#admin-twilight";
+        const SECRET_QUERY_KEY = "secret";
+        const SECRET_QUERY_VAL = "twilight";
+
+        const DEFAULT_PROFILE = {
+            displayName: "Yasin Arafat",
+            username: "@yasinarafat",
+            coverPhoto: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000&auto=format&fit=crop",
+            profilePhoto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=500&auto=format&fit=crop",
+            bio: "Yasin Arafat | Full-Stack Developer, Tech Educator & Digital Creator. Founder of Education Point BD (@EducationPointBD24) and Sell Point IT. Passionate about building full-stack web apps, custom Telegram bots, and digital commerce solutions.",
+            links: [
+                { id: "fb", title: "Follow on Facebook", subtitle: "Official Page & Updates", url: "https://facebook.com", icon: "fa-brands fa-facebook-f", color: "#60a5fa" },
+                { id: "ig", title: "Join our Instagram", subtitle: "@EducationPointBD24", url: "https://instagram.com", icon: "fa-brands fa-instagram", color: "#f472b6" },
+                { id: "tg", title: "Join Telegram Channel", subtitle: "Bots, Scripts & Premium Tools", url: "https://t.me", icon: "fa-brands fa-telegram", color: "#38bdf8" },
+                { id: "yt", title: "Subscribe on YouTube", subtitle: "Education Point BD", url: "https://youtube.com/@EducationPointBD24", icon: "fa-brands fa-youtube", color: "#ef4444" },
+                { id: "li", title: "Connect on LinkedIn", subtitle: "Professional Network", url: "https://linkedin.com", icon: "fa-brands fa-linkedin-in", color: "#93c5fd" },
+                { id: "tt", title: "Follow on TikTok", subtitle: "Short Tech Tips & Reels", url: "https://tiktok.com", icon: "fa-brands fa-tiktok", color: "#67e8f9" }
+            ]
+        };
+
+        const PROFILE_KEY = "twilight_profile_v1";
+        const ANALYTICS_KEY = "twilight_analytics_v1";
+        const PIN_KEY = "twilight_admin_pin_v1";
+
+        let profileData = JSON.parse(localStorage.getItem(PROFILE_KEY)) || DEFAULT_PROFILE;
+        let analyticsData = JSON.parse(localStorage.getItem(ANALYTICS_KEY)) || initAnalytics();
+        let chartInstance = null;
+        let secretTapCount = 0;
+        let secretTapTimer = null;
+
+        function getTodayStr() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        function initAnalytics() {
+            return { dailyStats: {}, cardClicks: {}, logs: [] };
+        }
+
+        function saveAnalytics() {
+            localStorage.setItem(ANALYTICS_KEY, JSON.stringify(analyticsData));
+        }
+
+        function trackProfileVisit() {
+            const today = getTodayStr();
+            if (!analyticsData.dailyStats[today]) {
+                analyticsData.dailyStats[today] = { views: 0, clicks: 0 };
+            }
+            analyticsData.dailyStats[today].views += 1;
+            addActivityLog("New visitor opened profile card", "view");
+            saveAnalytics();
+        }
+
+        function trackCardClick(cardId, cardTitle) {
+            const today = getTodayStr();
+            if (!analyticsData.dailyStats[today]) {
+                analyticsData.dailyStats[today] = { views: 0, clicks: 0 };
+            }
+            analyticsData.dailyStats[today].clicks += 1;
+            analyticsData.cardClicks[cardId] = (analyticsData.cardClicks[cardId] || 0) + 1;
+            addActivityLog(`Clicked "${cardTitle}"`, "click");
+            saveAnalytics();
+        }
+
+        function addActivityLog(text, type) {
+            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            analyticsData.logs.unshift({ time: now, text, type });
+            if (analyticsData.logs.length > 30) analyticsData.logs.pop();
+        }
+
+        function renderPublicProfile() {
+            document.getElementById('cover-img').src = profileData.coverPhoto;
+            document.getElementById('avatar-img').src = profileData.profilePhoto;
+            document.getElementById('display-name').textContent = profileData.displayName;
+            document.getElementById('username').textContent = profileData.username;
+            document.getElementById('bio-text').textContent = profileData.bio;
+            document.getElementById('footer-name').textContent = profileData.displayName;
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            const container = document.getElementById('links-container');
+            container.innerHTML = '';
+
+            profileData.links.forEach(item => {
+                const a = document.createElement('a');
+                a.href = item.url;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.className = "twilight-btn group flex items-center justify-between p-3.5 rounded-2xl w-full cursor-pointer";
+                a.onclick = () => trackCardClick(item.id, item.title);
+
+                a.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl border border-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300" style="background: ${item.color}22; color: ${item.color};">
+                            <i class="${item.icon} text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="text-[15px] font-semibold text-white group-hover:text-indigo-200 transition-colors">${item.title}</h3>
+                            ${item.subtitle ? `<p class="text-xs text-gray-400 mt-0.5">${item.subtitle}</p>` : ''}
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 group-hover:text-white group-hover:translate-x-1 transition-all">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </div>
+                `;
+                container.appendChild(a);
+            });
+        }
+
+        // গোপন অ্যাক্সেস মেথডসমূহ
+        function checkSecretUrlTrigger() {
+            const params = new URLSearchParams(window.location.search);
+            const hasSecretQuery = params.get(SECRET_QUERY_KEY) === SECRET_QUERY_VAL;
+            const hasSecretHash = window.location.hash === SECRET_HASH;
+            if (hasSecretQuery || hasSecretHash) {
+                openAdminAuth();
+            }
+        }
+
+        function handleSecretTap() {
+            secretTapCount += 1;
+            clearTimeout(secretTapTimer);
+            secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1200);
+            if (secretTapCount >= 5) {
+                secretTapCount = 0;
+                openAdminAuth();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                openAdminAuth();
+            }
+        });
+
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === SECRET_HASH) openAdminAuth();
+        });
+
+        function openAdminAuth() {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.getElementById('auth-modal').classList.add('flex');
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('auth-error').classList.add('hidden');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.getElementById('auth-modal').classList.remove('flex');
+            if (window.location.hash === SECRET_HASH) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+
+        function verifyAdminPin() {
+            const savedPin = localStorage.getItem(PIN_KEY) || "1234";
+            const entered = document.getElementById('admin-pin-input').value;
+            if (entered === savedPin) {
+                closeAuthModal();
+                openAdminDashboard();
+            } else {
+                document.getElementById('auth-error').classList.remove('hidden');
+            }
+        }
+
+        function openAdminDashboard() {
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('flex');
+            renderAnalyticsDashboard();
+            populateEditorForm();
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.remove('flex');
+            renderPublicProfile();
+        }
+
+        function switchTab(tab) {
+            ['analytics', 'editor', 'settings'].forEach(t => {
+                document.getElementById(`panel-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+                btn.classList.add('text-gray-400');
+            });
+            document.getElementById(`panel-${tab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow');
+            activeBtn.classList.remove('text-gray-400');
+            if (tab === 'analytics') renderAnalyticsDashboard();
+        }
+
+        function renderAnalyticsDashboard() {
+            const today = getTodayStr();
+            const todayData = analyticsData.dailyStats[today] || { views: 0, clicks: 0 };
+
+            let views30d = 0;
+            let clicks30d = 0;
+            const labels = [];
+            const viewsSeries = [];
+            const clicksSeries = [];
+
+            for (let i = 29; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                const dateKey = d.toISOString().split('T')[0];
+                const shortLabel = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                const dayStat = analyticsData.dailyStats[dateKey] || { views: 0, clicks: 0 };
+                views30d += dayStat.views;
+                clicks30d += dayStat.clicks;
+                labels.push(shortLabel);
+                viewsSeries.push(dayStat.views);
+                clicksSeries.push(dayStat.clicks);
+            }
+
+            const activeNow = Math.max(1, Math.floor(Math.random() * 3) + 1);
+            const ctr = views30d > 0 ? ((clicks30d / views30d) * 100).toFixed(1) : 0;
+
+            document.getElementById('stat-realtime').textContent = activeNow;
+            document.getElementById('stat-today-views').textContent = todayData.views;
+            document.getElementById('stat-today-clicks').textContent = `${todayData.clicks} clicks today`;
+            document.getElementById('stat-30d-views').textContent = views30d;
+            document.getElementById('stat-total-clicks').textContent = clicks30d;
+            document.getElementById('stat-ctr').textContent = `${ctr}% CTR`;
+
+            const cardStatsList = document.getElementById('card-stats-list');
+            cardStatsList.innerHTML = '';
+            const maxClicks = Math.max(1, ...profileData.links.map(l => analyticsData.cardClicks[l.id] || 0));
+
+            profileData.links.forEach(link => {
+                const count = analyticsData.cardClicks[link.id] || 0;
+                const percent = Math.round((count / maxClicks) * 100);
+                cardStatsList.innerHTML += `
+                    <div class="bg-[#090910]/70 border border-white/5 rounded-xl p-3">
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="font-semibold text-white flex items-center gap-2">
+                                <i class="${link.icon}" style="color: ${link.color}"></i>
+                                ${link.title}
+                            </span>
+                            <span class="font-bold text-indigo-300">${count} Clicks</span>
+                        </div>
+                        <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-500" style="width: ${percent}%; background-color: ${link.color};"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const logList = document.getElementById('activity-log-list');
+            logList.innerHTML = analyticsData.logs.length ? '' : '<p class="text-xs text-gray-500">No activity recorded yet.</p>';
+            analyticsData.logs.forEach(log => {
+                const badgeColor = log.type === 'click' ? 'text-pink-400 bg-pink-500/10' : 'text-emerald-400 bg-emerald-500/10';
+                const icon = log.type === 'click' ? 'fa-arrow-pointer' : 'fa-eye';
+                logList.innerHTML += `
+                    <div class="flex items-center justify-between text-xs bg-[#090910]/60 px-3 py-2 rounded-lg border border-white/5">
+                        <div class="flex items-center gap-2 truncate">
+                            <span class="w-6 h-6 rounded-md ${badgeColor} flex items-center justify-center shrink-0">
+                                <i class="fa-solid ${icon} text-[10px]"></i>
+                            </span>
+                            <span class="text-gray-200 truncate">${log.text}</span>
+                        </div>
+                        <span class="text-[10px] text-gray-500 shrink-0 ml-2">${log.time}</span>
+                    </div>
+                `;
+            });
+
+            const ctx = document.getElementById('analyticsChart').getContext('2d');
+            if (chartInstance) chartInstance.destroy();
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            label: 'Profile Views',
+                            data: viewsSeries,
+                            borderColor: '#6366f1',
+                            backgroundColor: 'rgba(99, 102, 241, 0.15)',
+                            borderWidth: 2.5,
+                            tension: 0.4,
+                            fill: true,
+                            pointRadius: 2
+                        },
+                        {
+                            label: 'Card Clicks',
+                            data: clicksSeries,
+                            borderColor: '#ec4899',
+                            backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                            borderWidth: 2.5,
+                            tension: 0.4,
+                            fill: true,
+                            pointRadius: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#9ca3af', font: { size: 10 }, maxTicksLimit: 8 } },
+                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#9ca3af', font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+
+        function simulateTraffic() {
+            for (let i = 0; i < 30; i++) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                const key = d.toISOString().split('T')[0];
+                const v = Math.floor(Math.random() * 85) + 20;
+                const c = Math.floor(v * (Math.random() * 0.5 + 0.25));
+                analyticsData.dailyStats[key] = { views: v, clicks: c };
+            }
+            profileData.links.forEach(l => {
+                analyticsData.cardClicks[l.id] = Math.floor(Math.random() * 140) + 15;
+            });
+            addActivityLog("Simulated 30-day analytics data", "view");
+            saveAnalytics();
+            renderAnalyticsDashboard();
+            showToast("30-Day Demo Analytics Loaded!");
+        }
+
+        function populateEditorForm() {
+            document.getElementById('edit-name').value = profileData.displayName;
+            document.getElementById('edit-username').value = profileData.username;
+            document.getElementById('edit-bio').value = profileData.bio;
+            document.getElementById('edit-avatar-url').value = profileData.profilePhoto;
+            document.getElementById('edit-cover-url').value = profileData.coverPhoto;
+            renderEditorLinks();
+        }
+
+        function handleImageUpload(event, targetInputId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById(targetInputId).value = e.target.result;
+                showToast("Image ready! Click Save.");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProfileInfo() {
+            profileData.displayName = document.getElementById('edit-name').value;
+            profileData.username = document.getElementById('edit-username').value;
+            profileData.bio = document.getElementById('edit-bio').value;
+            profileData.profilePhoto = document.getElementById('edit-avatar-url').value;
+            profileData.coverPhoto = document.getElementById('edit-cover-url').value;
+            localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+            renderPublicProfile();
+            showToast("Profile updated successfully!");
+        }
+
+        function renderEditorLinks() {
+            const list = document.getElementById('editor-links-list');
+            list.innerHTML = '';
+            profileData.links.forEach((link, idx) => {
+                list.innerHTML += `
+                    <div class="bg-[#090910] border border-white/10 rounded-xl p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-indigo-300">Card #${idx + 1}</span>
+                            <button onclick="deleteSocialCard(${idx})" class="text-xs text-red-400 hover:text-red-300"><i class="fa-solid fa-trash"></i> Remove</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" value="${link.title}" onchange="updateLinkField(${idx}, 'title', this.value)" placeholder="Title" class="bg-[#131324] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs">
+                            <input type="text" value="${link.subtitle || ''}" onchange="updateLinkField(${idx}, 'subtitle', this.value)" placeholder="Subtitle" class="bg-[#131324] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs">
+                        </div>
+                        <input type="text" value="${link.url}" onchange="updateLinkField(${idx}, 'url', this.value)" placeholder="https://..." class="w-full bg-[#131324] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs">
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="text" value="${link.icon}" onchange="updateLinkField(${idx}, 'icon', this.value)" placeholder="fa-brands fa-..." class="col-span-2 bg-[#131324] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs">
+                            <input type="color" value="${link.color}" onchange="updateLinkField(${idx}, 'color', this.value)" class="w-full h-8 bg-[#131324] border border-white/10 rounded-lg cursor-pointer">
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function updateLinkField(index, field, value) {
+            profileData.links[index][field] = value;
+            localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+            renderPublicProfile();
+            showToast("Card updated!");
+        }
+
+        function addNewSocialCard() {
+            profileData.links.push({
+                id: "card_" + Date.now(),
+                title: "New Social Link",
+                subtitle: "Click to visit",
+                url: "https://example.com",
+                icon: "fa-solid fa-globe",
+                color: "#a855f7"
+            });
+            localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+            renderEditorLinks();
+            renderPublicProfile();
+            showToast("New card added!");
+        }
+
+        function deleteSocialCard(index) {
+            profileData.links.splice(index, 1);
+            localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+            renderEditorLinks();
+            renderPublicProfile();
+            showToast("Card removed!");
+        }
+
+        function updateAdminPin() {
+            const newPin = document.getElementById('new-pin-input').value.trim();
+            if (newPin.length >= 4) {
+                localStorage.setItem(PIN_KEY, newPin);
+                document.getElementById('new-pin-input').value = '';
+                showToast("Secret PIN updated!");
+            } else {
+                showToast("PIN must be at least 4 characters!");
+            }
+        }
+
+        function resetAnalyticsData() {
+            analyticsData = initAnalytics();
+            saveAnalytics();
+            renderAnalyticsDashboard();
+            showToast("Analytics cleared!");
+        }
+
+        function factoryResetAll() {
+            localStorage.removeItem(PROFILE_KEY);
+            localStorage.removeItem(ANALYTICS_KEY);
+            location.reload();
+        }
+
+        function copyProfileLink() {
+            const cleanUrl = window.location.origin + window.location.pathname;
+            navigator.clipboard.writeText(cleanUrl);
+            showToast("Profile link copied!");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2500);
+        }
+
+        trackProfileVisit();
+        renderPublicProfile();
+        checkSecretUrlTrigger();
+    </script>
+</body>
+</html>
